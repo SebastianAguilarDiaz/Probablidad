@@ -1,0 +1,292 @@
+% =====================================================================
+% REPORTE ESCRITO - Proyecto final de Probabilidad y Estadística
+% "La nuez pecana y su cáscara"
+%
+% Plantilla: sustituir TODOS los marcadores [ ... ] por el contenido real.
+% Cada bloque lleva un comentario "% TODO:" que indica qué debe ir ahí.
+%
+% Requisitos de forma (rúbrica):
+%   - Máximo 5 cuartillas SIN contar la portada.
+%   - Papel tamaño carta, márgenes de 2.5 cm.
+%   - Letra de 11 o 12 pt (aquí se usa 12 pt).
+%   - Interlineado 1.15.
+%   - Ecuaciones en LaTeX.
+%   - Tablas y figuras numeradas, con título, unidades y fuente.
+%   - Referencias en formato APA (incluir el artículo del chiltepín y la guía de JASP).
+% =====================================================================
+
+\documentclass[12pt,letterpaper]{article}
+
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}   % márgenes de 2.5 cm
+\usepackage{setspace}
+\setstretch{1.15}                     % interlineado 1.15
+\usepackage{amsmath,amssymb}          % ecuaciones
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{url}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+% PORTADA (NO cuenta dentro de las 5 cuartillas permitidas)
+% TODO: completar título, nombres de todos los integrantes, matrículas,
+%       curso, profesor y fecha de entrega.
+% ---------------------------------------------------------------------
+\begin{titlepage}
+    \centering
+    {\Large\bfseries La nuez pecana y su cáscara\par}
+    \vspace{0.5cm}
+    {¿Se puede predecir el espesor
+     de la cáscara con el largo y el diámetro?\par}
+    \vspace{2cm}
+    {Adrián Isaac Velázquez Ramírez}\par
+    {Valentina Ayala Santibáñez}\par
+    {Miguel Ángel Velázquez Solís}\par
+    {Grace Alejandra Valencia Villanueva}\par
+    {Mauricio Figueroa Gaspar}\par
+    {Sebastian Luis Enrique Aguilar Díaz}\par
+    \vspace{1.5cm}
+    {Probabilidad y estadística}\par
+    {Alejandro Esteban Rodríguez Sánchez}\par
+    {Universidad Panamericana}\par
+    \vspace{1cm}
+    {Zapopan, 2 de diciembre de 2026}\par
+\end{titlepage}
+
+\newpage
+
+% ---------------------------------------------------------------------
+% A PARTIR DE AQUÍ: MÁXIMO 5 PÁGINAS. No exceder el límite: lo que sobra
+% no se lee ni se califica.
+% ---------------------------------------------------------------------
+
+\section{Introducción}
+La nuez pecana (\emph{Carya illinoinensis}) es un fruto seco ampliamente
+utilizado en la industria alimentaria. Entre sus características físicas, el
+espesor de la cáscara reviste interés porque se asocia con la protección del
+grano y con el rendimiento en el descascarado, mientras que el largo y el
+diámetro ecuatorial son dimensiones de medición sencilla con un vernier.
+Obtener una relación cuantitativa entre estas dimensiones y el espesor
+permitiría estimar esta característica sin cascar cada nuez, lo cual
+facilitaría tareas como la clasificación y la recolección de datos para
+análisis posteriores.
+
+Las preguntas de investigación son: ¿se puede predecir el espesor de la
+cáscara a partir del largo y del diámetro ecuatorial?, y ¿difieren las
+nueces de dos vendedores en estas variables? Los objetivos son: (i) describir
+$L$, $D$ y $e$ por vendedor; (ii) comparar sus medias con pruebas $t$ de
+muestras independientes; (iii) analizar las asociaciones lineales mediante
+correlaciones de Pearson; y (iv) ajustar un modelo de regresión lineal
+múltiple que permita predecir el espesor dentro del rango observado, sin
+extrapolar.
+
+Se seleccionaron aleatoriamente 20 nueces de cada vendedor ($n = 40$) y se
+tomaron tres lecturas de cada variable con un vernier, empleando su promedio
+como valor de análisis. Dos integrantes midieron el largo de las mismas 20
+nueces para evaluar la repetibilidad mediante una prueba $t$ pareada. Las
+variables consideradas son $L$ (largo máximo de punta a punta, mm), $D$
+(diámetro ecuatorial máximo, perpendicular a $L$, mm) y $e$ (espesor de
+cáscara, mm). Bajo este diseño, el modelo propuesto para la $i$-ésima nuez es
+\begin{equation}
+    e_i = \beta_0 + \beta_1 L_i + \beta_2 D_i + \varepsilon_i,
+    \label{eq:modelo}
+\end{equation}
+donde $\beta_0$ es el intercepto, $\beta_1$ y $\beta_2$ son los coeficientes
+parciales de $L$ y de $D$, respectivamente, y $\varepsilon_i$ es el error
+aleatorio. El contraste global evalúa $H_0: \beta_1 = \beta_2 = 0$.
+\section{Materiales y método}
+% TODO: describir (i) el muestreo aleatorio de 20 nueces por vendedor
+% (vendedores A y B, n = 40) y cómo se generaron los números aleatorios;
+% (ii) fecha y precio por kg de cada vendedor; (iii) el procedimiento con
+% el vernier: L = máximo de punta a punta, D = máximo en el ecuador
+% perpendicular a L, e = promedio de 3 lecturas en el ecuador lejos de la
+% costura; (iv) las tres lecturas por variable y el uso de su promedio;
+% (v) la prueba t pareada de repetibilidad entre dos medidores sobre las
+% mismas 20 nueces (H0: \mu_d = 0); (vi) la toma fotográfica (fondo negro,
+% vista cenital, luz uniforme, regla como escala, 4--5 nueces por
+% vendedor y una cáscara), siguiendo la guía del artículo del chiltepín.
+[Escribir aquí los materiales y el método de muestreo, medición y
+repetibilidad, con el suficiente detalle para poder replicar el estudio.]
+
+% TODO: prueba t pareada de repetibilidad. Completar la diferencia media,
+% t, gl, p y la decisión sobre H0: \mu_d = 0. No inventar valores: tomarlos
+% del archivo .jasp.
+\begin{equation}
+    t = \frac{\bar{d}}{s_d / \sqrt{n}}, \qquad gl = n - 1,
+    \label{eq:t-pareada}
+\end{equation}
+% TODO: redactar: "Con t([gl]) = [t], p = [p], se [rechaza / no se rechaza]
+% H0; por lo tanto, [conclusión sobre la repetibilidad]."
+
+\section{Resultados}
+
+\subsection{Estadística descriptiva}
+% TODO: tabla por vendedor con media, mediana, desviación estándar,
+% mínimo y máximo de L, D y e. Tomar los valores del archivo .jasp.
+% La tabla debe estar numerada, llevar título, unidades (mm) y fuente.
+\begin{table}[htbp]
+    \centering
+    \caption{Estadística descriptiva de largo ($L$), diámetro ($D$) y espesor de cáscara ($e$) por vendedor. Unidades: mm.}
+    \label{tab:descriptiva}
+    \begin{tabular}{llccccc}
+        \toprule
+        Vendedor & Variable & Media & Mediana & DE & Mín. & Máx. \\
+        \midrule
+        A & $L$ (mm) & [ ] & [ ] & [ ] & [ ] & [ ] \\
+        A & $D$ (mm) & [ ] & [ ] & [ ] & [ ] & [ ] \\
+        A & $e$ (mm) & [ ] & [ ] & [ ] & [ ] & [ ] \\
+        B & $L$ (mm) & [ ] & [ ] & [ ] & [ ] & [ ] \\
+        B & $D$ (mm) & [ ] & [ ] & [ ] & [ ] & [ ] \\
+        B & $e$ (mm) & [ ] & [ ] & [ ] & [ ] & [ ] \\
+        \bottomrule
+    \end{tabular}
+    \par\vspace{4pt}
+    {\footnotesize \textit{Fuente:} [elaboración propia con base en las mediciones; resultados reproducidos en el archivo \texttt{ProyectoFinalDatos.jasp}].}
+\end{table}
+
+% TODO: reemplazar el recuadro por
+% \includegraphics[width=.8\linewidth]{ruta/a/la/imagen.png}
+% Usar la imagen original (no una captura borrosa). La figura debe tener
+% ejes con unidades (mm) y escala visible.
+\begin{figure}[htbp]
+    \centering
+    \fbox{\parbox{.78\linewidth}{\centering\vspace{2.5cm}
+        [Insertar aquí el diagrama de caja de $L$, $D$ y $e$ por vendedor;
+         reemplazar por \textbackslash includegraphics]
+        \vspace{2.5cm}}}
+    \caption{Diagramas de caja de $L$, $D$ y $e$ por vendedor. Unidades: mm.}
+    \label{fig:cajas}
+    \par\vspace{4pt}
+    {\footnotesize \textit{Fuente:} [elaboración propia con base en las mediciones; generada en JASP].}
+\end{figure}
+
+\subsection{Pruebas $t$ de muestras independientes}
+% TODO: para L, D y e reportar H0: \mu_A = \mu_B frente a H1: \mu_A \neq \mu_B,
+% gl = 38, t, p y la conclusión. Copiar los valores del .jasp.
+\begin{table}[htbp]
+    \centering
+    \caption{Pruebas $t$ de muestras independientes entre vendedores A y B ($gl = 38$).}
+    \label{tab:ttest}
+    \begin{tabular}{lccc}
+        \toprule
+        Variable & $t$ & $p$ & Decisión sobre $H_0$ \\
+        \midrule
+        $L$ (mm) & [ ] & [ ] & [ ] \\
+        $D$ (mm) & [ ] & [ ] & [ ] \\
+        $e$ (mm) & [ ] & [ ] & [ ] \\
+        \bottomrule
+    \end{tabular}
+    \par\vspace{4pt}
+    {\footnotesize \textit{Fuente:} [resultados del archivo \texttt{ProyectoFinalDatos.jasp}].}
+\end{table}
+% TODO: escribir una frase por variable con t(38) = [ ], p = [ ] y la
+% conclusión en lenguaje estadístico (sin afirmar causalidad).
+
+\subsection{Correlaciones de Pearson}
+% TODO: matriz de $L$, $D$, $e$ con r, p e IC 95\% para cada par; contrastar
+% H0: \rho = 0. Tomar los valores del .jasp.
+\begin{table}[htbp]
+    \centering
+    \caption{Correlaciones de Pearson entre $L$, $D$ y $e$ (IC 95\%).}
+    \label{tab:pearson}
+    \begin{tabular}{lccc}
+        \toprule
+        Par & $r$ & $p$ & IC 95\% \\
+        \midrule
+        $L$--$D$ & [ ] & [ ] & [ [ ], [ ] ] \\
+        $L$--$e$ & [ ] & [ ] & [ [ ], [ ] ] \\
+        $D$--$e$ & [ ] & [ ] & [ [ ], [ ] ] \\
+        \bottomrule
+    \end{tabular}
+    \par\vspace{4pt}
+    {\footnotesize \textit{Fuente:} [resultados del archivo \texttt{ProyectoFinalDatos.jasp}].}
+\end{table}
+
+\subsection{Regresión lineal múltiple}
+% TODO: ajuste global con H0: \beta_1 = \beta_2 = 0; reportar F(2, 37), p,
+% R^2 y R^2 ajustado. Después los coeficientes con EE, t(37), p e IC 95\%.
+\begin{equation}
+    \hat{e}_i = \hat{\beta}_0 + \hat{\beta}_1 L_i + \hat{\beta}_2 D_i,
+    \label{eq:ajuste}
+\end{equation}
+% TODO: sustituir los marcadores por los coeficientes estimados, con unidades:
+% \hat{\beta}_0 en mm; \hat{\beta}_1 y \hat{\beta}_2 en mm de e por mm de L o D.
+\begin{equation}
+    \hat{e}_i = [\hat{\beta}_0] + [\hat{\beta}_1] L_i + [\hat{\beta}_2] D_i.
+    \label{eq:ajuste-valores}
+\end{equation}
+\begin{table}[htbp]
+    \centering
+    \caption{Contraste global y coeficientes de la regresión múltiple ($e$ como variable dependiente).}
+    \label{tab:regresion}
+    \begin{tabular}{lccccc}
+        \toprule
+        Término & $\hat{\beta}$ & EE & $t(37)$ & $p$ & IC 95\% \\
+        \midrule
+        Intercepto $\hat{\beta}_0$ & [ ] & [ ] & [ ] & [ ] & [ [ ], [ ] ] \\
+        $L$ ($\hat{\beta}_1$) & [ ] & [ ] & [ ] & [ ] & [ [ ], [ ] ] \\
+        $D$ ($\hat{\beta}_2$) & [ ] & [ ] & [ ] & [ ] & [ [ ], [ ] ] \\
+        \midrule
+        $F(2,37)$ & [ ] & $p$ & [ ] & $R^2$ & [ ] \\
+        $R^2$ ajustado & [ ] & & & & \\
+        \bottomrule
+    \end{tabular}
+    \par\vspace{4pt}
+    {\footnotesize \textit{Fuente:} [resultados del archivo \texttt{ProyectoFinalDatos.jasp}].}
+\end{table}
+% TODO: interpretar \hat{\beta}_1 como el cambio medio de e (mm) por cada mm
+% de L manteniendo D fijo (y análogamente \hat{\beta}_2). Predecir \hat{e}
+% para la nuez mediana de cada vendedor, SIN extrapolar fuera del rango
+% observado. Reportar la predicción con sus unidades (mm).
+
+\section{Discusión}
+% TODO: interpretar los resultados en relación con las preguntas de
+% investigación; comparar con la literatura citada; explicar si el modelo
+% predice aceptablemente el espesor; discutir la repetibilidad de la
+% medición y las diferencias entre vendedores. Incluir LIMITACIONES
+% (tamaño de muestra, rango de valores, error de medición, generalización
+% solo a vendedores muestreados) y evitar afirmaciones causales o
+% extrapolaciones.
+[Escribir aquí la discusión: significado de los hallazgos, concordancia con
+estudios previos, limitaciones y alcance de las conclusiones.]
+
+\section{Conclusiones}
+% TODO: responder de forma directa a las dos preguntas de investigación:
+% (1) ¿se puede predecir e con L y D? (2) ¿difieren las nueces de los dos
+% vendedores? Además, concluir sobre la repetibilidad. Sin extrapolaciones.
+[Escribir aquí las conclusiones, enumeradas o en párrafos breves.]
+
+% El entorno thebibliography genera por sí mismo el encabezado "Referencias",
+% por eso no se repite con \section.
+% TODO: convertir cada entrada a formato APA 7a. edición (autores, año,
+% título, revista, volumen(número), páginas y DOI/URL), con sangría francesa.
+% INDISPENSABLE: incluir (a) el artículo del chiltepín publicado en
+% Engineering Research Express (2026), que sirve de guía para las
+% fotografías; y (b) la guía / manual de JASP. Completar con los datos
+% bibliográficos reales; NO dejar los marcadores en la entrega final.
+
+\begin{thebibliography}{9}
+% TODO: artículo del chiltepín (Eng. Res. Express, 2026). Sustituir autores,
+% título exacto, volumen, número, páginas y DOI.
+\bibitem{chiltepin}
+[Apellido, A. A., Apellido, B. B., \& Apellido, C. C.] (2026). [Título del
+artículo del chiltepín sobre la guía fotográfica]. \textit{Engineering
+Research Express}, [volumen]([número]), [páginas].
+\url{[DOI o URL completa]}
+
+% TODO: guía de JASP (puede ser el manual o la página oficial del software).
+% Ajustar según la guía que hayan consultado y la versión usada (0.99).
+\bibitem{jasp}
+JASP Team. (2026). \textit{JASP} [Versión 0.99] [Software para computadora].
+\url{https://jasp-stats.org/}
+
+% TODO: agregar aquí cualquier otra referencia consultada (por ejemplo,
+% texto de probabilidad y estadística o guía de vernier), en APA.
+\end{thebibliography}
+
+\end{document}
