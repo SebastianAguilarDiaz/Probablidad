@@ -255,7 +255,7 @@ tabla~\ref{tab:independentSamplesT-Test}.
 			\cmidrule[0.4pt]{1-4}
 			L\_prom (mm) & $-1.266$ & $38$ & $.213$  \\
 			D\_prom (mm) & $-2.948$ & $38$ & $.005$  \\
-			e\_prom (mm) & $-0.07300$ & $38$ & $.942$  \\
+			e\_prom (mm) & $-0.0730$ & $38$ & $.942$  \\
 			\bottomrule
 		\end{tabular}
 	}
@@ -271,24 +271,29 @@ el vendedor A (18.32 mm).
 
 \needspace{6cm}
 \subsection{Correlaciones de Pearson}
-% TODO: matriz de $L$, $D$, $e$ con r, p e IC 95\% para cada par; contrastar
-% H0: \rho = 0. Tomar los valores del .jasp.
+Para cada par se contrastó $H_0: \rho = 0$ frente a $H_1: \rho \neq 0$,
+con un nivel de significancia $\alpha = 0.05$.
+
 \begin{table}[H]
-    \centering
-    \caption{Correlaciones de Pearson entre $L$, $D$ y $e$ (mm), con IC 95\%.}
-    \label{tab:pearson}
-    \begin{tabular}{lccc}
-        \toprule
-        Par & $r$ & $p$ & IC 95\% \\
-        \midrule
-        $L$--$D$ & [ ] & [ ] & [ [ ], [ ] ] \\
-        $L$--$e$ & [ ] & [ ] & [ [ ], [ ] ] \\
-        $D$--$e$ & [ ] & [ ] & [ [ ], [ ] ] \\
-        \bottomrule
-    \end{tabular}
-    \par\vspace{4pt}
-    {\footnotesize \textit{Fuente:} [resultados del archivo \texttt{ProyectoFinalDatos.jasp}].}
+	\centering
+	\caption{Correlaciones de Pearson entre $L$ (mm), $D$ (mm) y $e$ (mm), con IC 95\%.}
+	\label{tab:pearson}
+	{
+		\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lrrrrrr}
+			\toprule
+			Variable 1 &  & Variable 2 & $r$ de Pearson & $p$ & IC 95\% inf. & IC 95\% sup.  \\
+			\cmidrule[0.4pt]{1-7}
+			L\_prom (mm) & -- & D\_prom (mm) & $0.4871$ & $.0014$ & $0.2070$ & $0.6934$  \\
+			L\_prom (mm) & -- & e\_prom (mm) & $0.3119$ & $.0501$ & $0.0004$ & $0.5682$  \\
+			D\_prom (mm) & -- & e\_prom (mm) & $0.1976$ & $.2217$ & $-0.1214$ & $0.4796$  \\
+			\bottomrule
+		\end{tabular}
+	}
+	\par\vspace{4pt}
+	{\footnotesize \textit{Fuente:} análisis realizado en el software JASP.}
 \end{table}
+% TODO: interpretar los tres pares en lenguaje estadistico, sin afirmar causalidad.
 
 \needspace{9cm}
 \subsection{Regresión lineal múltiple}
