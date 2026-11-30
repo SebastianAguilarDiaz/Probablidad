@@ -150,17 +150,15 @@ Los resultados se presentan en la tabla~\ref{tab:pairedSamplesT-Test}.
 
 \begin{table}[h]
 	\centering
-	\caption{Paired Samples T-Test}
+	\caption{Prueba $t$ pareada de repetibilidad}
 	\label{tab:pairedSamplesT-Test}
 	{
 		\begin{tabular}{lrrrrr}
 			\toprule
-			Measure 1 &  & Measure 2 & t & df & p  \\
+			Medición 1 &  & Medición 2 & $t$ & $gl$ & $p$  \\
 			\cmidrule[0.4pt]{1-6}
 			L\_prom (mm) & - & L\_Med2\_prom (mm) & $1.406$ & $19$ & $.176$  \\
 			\bottomrule
-			% \addlinespace[1ex]
-			% \multicolumn{6}{p{\linewidth}}{\textit{Note.} Student's t-test.} \\
 		\end{tabular}
         }
         
@@ -205,7 +203,7 @@ Todas las mediciones se expresan en milímetros (mm).
 
 \begin{table}[H]
 	\centering
-	\caption{Descriptive Statistics}
+	\caption{Estadística descriptiva por vendedor}
 	\label{tab:descriptiveStatistics}
 	{
 		\begin{tabular}{lrrrrrr}
@@ -214,11 +212,11 @@ Todas las mediciones se expresan en milímetros (mm).
 			\cline{2-3}\cline{4-5}\cline{6-7}
 			Vendedor & $1$ & $2$ & $1$ & $2$ & $1$ & $2$  \\
 			\cmidrule[0.4pt]{1-7}
-			Median & $38.29$ & $38.34$ & $18.41$ & $19.19$ & $0.8600$ & $0.8300$  \\
-			Mean (arithmetic) & $37.57$ & $38.54$ & $18.32$ & $19.17$ & $0.8215$ & $0.8245$  \\
-			Std. Deviation & $2.679$ & $2.171$ & $0.8202$ & $0.9898$ & $0.1446$ & $0.1134$  \\
-			Minimum & $30.37$ & $34.79$ & $16.13$ & $16.69$ & $0.5400$ & $0.6300$  \\
-			Maximum & $41.53$ & $42.89$ & $20.15$ & $21.17$ & $1.130$ & $1.010$  \\
+			Mediana & $38.29$ & $38.34$ & $18.41$ & $19.19$ & $0.8600$ & $0.8300$  \\
+			Media (aritmética) & $37.57$ & $38.54$ & $18.32$ & $19.17$ & $0.8215$ & $0.8245$  \\
+			Desviación estándar & $2.679$ & $2.171$ & $0.8202$ & $0.9898$ & $0.1446$ & $0.1134$  \\
+			Mínimo & $30.37$ & $34.79$ & $16.13$ & $16.69$ & $0.5400$ & $0.6300$  \\
+			Máximo & $41.53$ & $42.89$ & $20.15$ & $21.17$ & $1.130$ & $1.010$  \\
 			\bottomrule
 		\end{tabular}
 	}
@@ -238,23 +236,27 @@ Todas las mediciones se expresan en milímetros (mm).
     {\footnotesize \textit{Fuente:} elaboración propia con base en las mediciones; generada en JASP.}
 \end{figure}
 
-\needspace{6cm}
+\needspace{8cm}
 \subsection{Pruebas $t$ de muestras independientes}
+Para cada variable se contrastó $H_0: \mu_A = \mu_B$ (las medias poblacionales
+de los vendedores A y B son iguales) frente a $H_1: \mu_A \neq \mu_B$ (las
+medias son diferentes), con un nivel de significancia $\alpha = 0.05$ y
+$gl = 38$. Los resultados se presentan en la
+tabla~\ref{tab:independentSamplesT-Test}.
+
 \begin{table}[H]
 	\centering
-	\caption{Independent Samples T-Test}
+	\caption{Prueba $t$ de muestras independientes entre vendedores A y B ($gl = 38$).}
 	\label{tab:independentSamplesT-Test}
 	{
 		\begin{tabular}{lrrr}
 			\toprule
-			$ $ & t & df & p  \\
+			Variable & $t$ & $gl$ & $p$  \\
 			\cmidrule[0.4pt]{1-4}
 			L\_prom (mm) & $-1.266$ & $38$ & $.213$  \\
 			D\_prom (mm) & $-2.948$ & $38$ & $.005$  \\
 			e\_prom (mm) & $-0.07300$ & $38$ & $.942$  \\
 			\bottomrule
-			% \addlinespace[1ex]
-			% \multicolumn{4}{p{\linewidth}}{\textit{Note.} Student's t-test.} \\
 		\end{tabular}
 	}
 	\par\vspace{4pt}
