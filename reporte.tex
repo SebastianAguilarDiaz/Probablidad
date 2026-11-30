@@ -223,12 +223,12 @@ Todas las mediciones se expresan en milímetros (mm).
 	{\footnotesize \textit{Fuente:} análisis realizado en el software JASP; las mediciones se tomaron con vernier digital.}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[!htb]
     \centering
-    \includegraphics[width=.48\linewidth]{imagenes/boxplot_L}\hfill
-    \includegraphics[width=.48\linewidth]{imagenes/boxplot_D}
+    \includegraphics[width=.42\linewidth]{imagenes/boxplot_L}\hfill
+    \includegraphics[width=.42\linewidth]{imagenes/boxplot_D}
     \par\vspace{6pt}
-    \includegraphics[width=.55\linewidth]{imagenes/boxplot_e}
+    \includegraphics[width=.48\linewidth]{imagenes/boxplot_e}
     \caption{Diagramas de caja de $L$ (mm), $D$ (mm) y $e$ (mm) por vendedor.}
     \label{fig:cajas}
     \par\vspace{4pt}
@@ -236,26 +236,29 @@ Todas las mediciones se expresan en milímetros (mm).
 \end{figure}
 
 \subsection{Pruebas $t$ de muestras independientes}
-% TODO: para L, D y e reportar H0: \mu_A = \mu_B frente a H1: \mu_A \neq \mu_B,
-% gl = 38, t, p y la conclusión. Copiar los valores del .jasp.
-\begin{table}[htbp]
-    \centering
-    \caption{Pruebas $t$ de muestras independientes entre vendedores A y B ($gl = 38$).}
-    \label{tab:ttest}
-    \begin{tabular}{lccc}
-        \toprule
-        Variable & $t$ & $p$ & Decisión sobre $H_0$ \\
-        \midrule
-        $L$ (mm) & [ ] & [ ] & [ ] \\
-        $D$ (mm) & [ ] & [ ] & [ ] \\
-        $e$ (mm) & [ ] & [ ] & [ ] \\
-        \bottomrule
-    \end{tabular}
-    \par\vspace{4pt}
-    {\footnotesize \textit{Fuente:} [resultados del archivo \texttt{ProyectoFinalDatos.jasp}].}
+\begin{table}[!ht]
+	\centering
+	\caption{Independent Samples T-Test}
+	\label{tab:independentSamplesT-Test}
+	{
+		\begin{tabular}{lrrr}
+			\toprule
+			$ $ & t & df & p  \\
+			\cmidrule[0.4pt]{1-4}
+			L\_prom (mm) & $-1.266$ & $38$ & $.213$  \\
+			D\_prom (mm) & $-2.948$ & $38$ & $.005$  \\
+			e\_prom (mm) & $-0.07300$ & $38$ & $.942$  \\
+			\bottomrule
+			% \addlinespace[1ex]
+			% \multicolumn{4}{p{\linewidth}}{\textit{Note.} Student's t-test.} \\
+		\end{tabular}
+	}
+	\par\vspace{4pt}
+	{\footnotesize \textit{Fuente:} análisis realizado en el software JASP.}
 \end{table}
-% TODO: escribir una frase por variable con t(38) = [ ], p = [ ] y la
-% conclusión en lenguaje estadístico (sin afirmar causalidad).
+% TODO: escribir una frase por variable con los valores de la
+% tabla~\ref{tab:independentSamplesT-Test} y su conclusión en lenguaje
+% estadístico (sin afirmar causalidad).
 
 \subsection{Correlaciones de Pearson}
 % TODO: matriz de $L$, $D$, $e$ con r, p e IC 95\% para cada par; contrastar
