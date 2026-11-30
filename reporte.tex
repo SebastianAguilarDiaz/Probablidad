@@ -29,7 +29,6 @@
 \usepackage{array}
 \usepackage{caption}
 \usepackage{url}
-\usepackage{booktabs}
 
 \begin{document}
 
@@ -71,38 +70,38 @@
 
 \section{Introducción}
 La nuez pecana (\emph{Carya illinoinensis}) es un fruto seco ampliamente
-utilizado en la industria alimentaria. Entre sus características físicas, el
-espesor de la cáscara reviste interés porque se asocia con la protección del
-grano y con el rendimiento en el descascarado, mientras que el largo y el
-diámetro ecuatorial son dimensiones de medición sencilla con un vernier.
-Obtener una relación cuantitativa entre estas dimensiones y el espesor
-permitiría estimar esta característica sin cascar cada nuez, lo cual
-facilitaría tareas como la clasificación y la recolección de datos para
-análisis posteriores.
+utilizado en la industria alimentaria. El espesor de su cáscara se asocia con
+la protección del grano y con el rendimiento del descascarado, pero conocerlo
+requiere cascar la nuez. En cambio, el largo y el diámetro ecuatorial son
+dimensiones de medición sencilla con un vernier. Obtener una relación
+cuantitativa entre estas dimensiones y el espesor permitiría estimarlo sin
+cascar cada nuez, lo cual facilitaría la clasificación y la recolección de
+datos para análisis posteriores.
 
-Las preguntas de investigación son: ¿se puede predecir el espesor de la
-cáscara a partir del largo y del diámetro ecuatorial?, y ¿difieren las
-nueces de dos vendedores en estas variables? Los objetivos son: (i) describir
-$L$, $D$ y $e$ por vendedor; (ii) comparar sus medias con pruebas $t$ de
-muestras independientes; (iii) analizar las asociaciones lineales mediante
+A partir de lo anterior se plantean dos preguntas de investigación:
+¿se puede predecir el espesor de la cáscara a partir del largo y del
+diámetro ecuatorial?, y ¿difieren las nueces de los vendedores A y B en estas
+variables? Para responderlas se propone: (i) describir $L$, $D$ y $e$ por
+vendedor; (ii) comparar sus medias con pruebas $t$ de muestras
+independientes; (iii) analizar las asociaciones lineales mediante
 correlaciones de Pearson; y (iv) ajustar un modelo de regresión lineal
 múltiple que permita predecir el espesor dentro del rango observado, sin
 extrapolar.
 
-Se seleccionaron aleatoriamente 20 nueces de cada vendedor ($n = 40$) y se
-tomaron tres lecturas de cada variable con un vernier, empleando su promedio
-como valor de análisis. Dos integrantes midieron el largo de las mismas 20
-nueces para evaluar la repetibilidad mediante una prueba $t$ pareada. Las
-variables consideradas son $L$ (largo máximo de punta a punta, mm), $D$
+Las variables consideradas son $L$ (largo máximo de punta a punta, mm), $D$
 (diámetro ecuatorial máximo, perpendicular a $L$, mm) y $e$ (espesor de
-cáscara, mm). Bajo este diseño, el modelo propuesto para la $i$-ésima nuez es
+cáscara, mm). Se seleccionaron aleatoriamente 20 nueces de cada vendedor
+($n = 40$) y se tomaron tres lecturas de cada variable con un vernier; su
+promedio se empleó como valor de análisis. Dos integrantes midieron las tres
+variables en las 40 nueces para evaluar la repetibilidad con una prueba $t$
+pareada. Bajo este diseño, el modelo propuesto para la $i$-ésima nuez es
 \begin{equation}
     e_i = \beta_0 + \beta_1 L_i + \beta_2 D_i + \varepsilon_i,
     \label{eq:modelo}
 \end{equation}
 donde $\beta_0$ es el intercepto, $\beta_1$ y $\beta_2$ son los coeficientes
 parciales de $L$ y de $D$, respectivamente, y $\varepsilon_i$ es el error
-aleatorio. En primera instancia tenemos como hipótesis nula:
+aleatorio. El contraste global correspondiente es
 \begin{equation}
     \label{eq:hipotesis}
     H_0: \beta_1 = \beta_2 = 0.
@@ -128,35 +127,35 @@ aleatorio. En primera instancia tenemos como hipótesis nula:
 % vista cenital, luz uniforme, regla como escala, 4--5 nueces por
 % vendedor y una cáscara), siguiendo la guía del artículo del chiltepín.
 %deja el espacio para las fotos 
-Se compró medio kilogramo de nueces pecanas de cada vendedor: el primero
-cobró 150 pesos por kilogramo y el segundo 200 pesos por kilogramo. Ambos
-grupos se adquirieron el lunes 23 de noviembre de 2026. De cada bolsa se
-tomaron 20 nueces de manera aleatoria, para un total de 40. Las mediciones
-se realizaron con un vernier digital con precisión de dos decimales en
-milímetros. El manejo del archivo CSV y el cálculo de los promedios
-requeridos se hicieron en Python, y el análisis estadístico en JASP.
+Se compró medio kilogramo de nueces pecanas a cada vendedor: el primero
+cobró 150 pesos por kilogramo y el segundo, 200 pesos. Ambos grupos se
+adquirieron el lunes 23 de noviembre de 2026. De cada bolsa se tomaron
+20 nueces de manera aleatoria, para un total de 40. Las mediciones se
+realizaron con un vernier digital de 0.01 mm de resolución. El manejo del
+archivo CSV y el cálculo de los promedios se hicieron en Python, y el análisis
+estadístico, en JASP.
 
-A cada nuez se le tomaron tres veces las mediciones de $L$ (distancia máxima
-de punta a punta), $D$ (diámetro máximo en el ecuador, perpendicular a $L$) y
-$e$ (espesor de la cáscara, medido en tres puntos del ecuador lejos de la
-costura, después de cascar la nuez). Las tres lecturas de cada variable se
-registraron y, una vez medidas todas las nueces por ambos medidores, se
-calculó el promedio de cada nuez por medidor, que es el valor empleado en el
-análisis de repetibilidad. Para evaluar la repetibilidad, dos integrantes
-midieron las tres variables en los dos grupos de 20 nueces y se aplicó la
-prueba $t$ pareada para comparar sus mediciones.
+A cada nuez se le midieron tres veces $L$ (distancia máxima de punta a punta),
+$D$ (diámetro máximo en el ecuador, perpendicular a $L$) y $e$ (espesor de la
+cáscara, promedio de tres puntos del ecuador alejados de la costura, después
+de cascar la nuez). Con estas lecturas se calculó, para cada nuez y cada
+medidor, el promedio de cada variable. Dos integrantes realizaron las
+mediciones de las tres variables en las 40 nueces; para evaluar la
+repetibilidad entre ellos se compararon sus promedios mediante una prueba
+$t$ pareada, pues las observaciones están emparejadas por nuez. Los resultados
+se presentan en la tabla~\ref{tab:pairedSamplesT-Test}.
 
 %en la fuente especifica que se uso el software estadístico jasp y los promedios fueron calculados con python, o ponlo donde lo creas
 %----- Requires booktabs package -----%
 
 \begin{table}[h]
 	\centering
-	\caption{Paired Samples T-Test}
+	\caption{Prueba $t$ pareada de repetibilidad entre los dos medidores. Unidades: mm.}
 	\label{tab:pairedSamplesT-Test}
 	{
 		\begin{tabular}{lrrrrr}
 			\toprule
-			Measure 1 &  & Measure 2 & t & df & p  \\
+			Variable 1 &  & Variable 2 & $t$ & gl & $p$  \\
 			\cmidrule[0.4pt]{1-6}
 			L\_Med1\_prom & - & L\_Med2\_prom & $-1.053$ & $39$ & $0.299$  \\
 			D\_Med1\_prom & - & D\_Med2\_prom & $1.678$ & $39$ & $0.101$  \\
@@ -181,11 +180,12 @@ aceptable.
 
 %agrega que para el resto del estudio se uso el promedio de las mediciones de ambos medidores
 % las cuales vamos a denotar como L_prom D_prom y e_prom
-Para el resto del estudio se emplearon los promedios de las mediciones de
-ambos medidores, que se denotan $L_{\text{prom}}$, $D_{\text{prom}}$ y
-$e_{\text{prom}}$.
+En virtud de este resultado, para el resto del estudio se empleó el promedio
+de las mediciones de ambos medidores, denotado $L_{\text{prom}}$,
+$D_{\text{prom}}$ y $e_{\text{prom}}$.
 
-Además, se tomaron fotografías de 4 a 5 nueces representativas por vendedor y
+La documentación fotográfica complementó las mediciones: se tomaron
+fotografías de 4 a 5 nueces representativas por vendedor y
 de una cáscara, sobre fondo negro, con toma cenital, luz uniforme y una regla
 como escala, siguiendo la guía del artículo del chiltepín.
 
