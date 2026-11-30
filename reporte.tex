@@ -27,6 +27,8 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{float}          % [H] fija las tablas justo donde se declaran
+\usepackage{needspace}      % evita que un encabezado quede solo al final de pagina
 \usepackage{caption}
 \usepackage{url}
 
@@ -197,10 +199,11 @@ artículo del chiltepín.
 
 \section{Resultados}
 
+\needspace{7cm}
 \subsection{Estadística descriptiva}
 Todas las mediciones se expresan en milímetros (mm).
 
-\begin{table}[h]
+\begin{table}[H]
 	\centering
 	\caption{Descriptive Statistics}
 	\label{tab:descriptiveStatistics}
@@ -235,8 +238,9 @@ Todas las mediciones se expresan en milímetros (mm).
     {\footnotesize \textit{Fuente:} elaboración propia con base en las mediciones; generada en JASP.}
 \end{figure}
 
+\needspace{6cm}
 \subsection{Pruebas $t$ de muestras independientes}
-\begin{table}[!ht]
+\begin{table}[H]
 	\centering
 	\caption{Independent Samples T-Test}
 	\label{tab:independentSamplesT-Test}
@@ -260,10 +264,11 @@ Todas las mediciones se expresan en milímetros (mm).
 % tabla~\ref{tab:independentSamplesT-Test} y su conclusión en lenguaje
 % estadístico (sin afirmar causalidad).
 
+\needspace{6cm}
 \subsection{Correlaciones de Pearson}
 % TODO: matriz de $L$, $D$, $e$ con r, p e IC 95\% para cada par; contrastar
 % H0: \rho = 0. Tomar los valores del .jasp.
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Correlaciones de Pearson entre $L$, $D$ y $e$ (mm), con IC 95\%.}
     \label{tab:pearson}
@@ -280,6 +285,7 @@ Todas las mediciones se expresan en milímetros (mm).
     {\footnotesize \textit{Fuente:} [resultados del archivo \texttt{ProyectoFinalDatos.jasp}].}
 \end{table}
 
+\needspace{9cm}
 \subsection{Regresión lineal múltiple}
 % TODO: ajuste global con H0: \beta_1 = \beta_2 = 0; reportar F(2, 37), p,
 % R^2 y R^2 ajustado. Después los coeficientes con EE, t(37), p e IC 95\%.
@@ -293,7 +299,7 @@ Todas las mediciones se expresan en milímetros (mm).
     \hat{e}_i = [\hat{\beta}_0] + [\hat{\beta}_1] L_i + [\hat{\beta}_2] D_i.
     \label{eq:ajuste-valores}
 \end{equation}
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Contraste global y coeficientes de la regresión múltiple ($e$, $L$ y $D$ en mm; $e$ como variable dependiente).}
     \label{tab:regresion}
