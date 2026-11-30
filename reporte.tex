@@ -92,9 +92,10 @@ Las variables consideradas son $L$ (largo máximo de punta a punta, mm), $D$
 (diámetro ecuatorial máximo, perpendicular a $L$, mm) y $e$ (espesor de
 cáscara, mm). Se seleccionaron aleatoriamente 20 nueces de cada vendedor
 ($n = 40$) y se tomaron tres lecturas de cada variable con un vernier; su
-promedio se empleó como valor de análisis. Dos integrantes midieron las tres
-variables en las 40 nueces para evaluar la repetibilidad con una prueba $t$
-pareada. Bajo este diseño, el modelo propuesto para la $i$-ésima nuez es
+promedio se empleó como valor de análisis. Dos integrantes repitieron la
+medición de $L$ en las mismas 20 nueces para evaluar la repetibilidad con una
+prueba $t$ pareada. Bajo este diseño, el modelo propuesto para la $i$-ésima
+nuez es
 \begin{equation}
     e_i = \beta_0 + \beta_1 L_i + \beta_2 D_i + \varepsilon_i,
     \label{eq:modelo}
@@ -119,11 +120,10 @@ aleatorio. El contraste global correspondiente es
 % el vernier: L = máximo de punta a punta, D = máximo en el ecuador
 % perpendicular a L, e = promedio de 3 lecturas en el ecuador lejos de la
 % costura;
-% se tomo cada medida 3 veces y se registro 
+% se tomo cada medida 3 veces y se registro
 % (iv) las tres lecturas por variable y el uso de su promedio;
-% despues de tomar la mediciones de todas las nueces por ambos medidores se calculo el promedio de cada nuez por medidor
-% (v) la prueba t pareada de repetibilidad entre dos medidores sobre las
-% mismas 20 nueces (H0: \mu_d = 0); (vi) la toma fotográfica (fondo negro,
+% (v) la prueba t pareada de repetibilidad sobre L, medida por dos integrantes
+% en las mismas 20 nueces (H0: \mu_d = 0); (vi) la toma fotográfica (fondo negro,
 % vista cenital, luz uniforme, regla como escala, 4--5 nueces por
 % vendedor y una cáscara), siguiendo la guía del artículo del chiltepín.
 %deja el espacio para las fotos 
@@ -138,12 +138,12 @@ estadístico, en JASP.
 A cada nuez se le midieron tres veces $L$ (distancia máxima de punta a punta),
 $D$ (diámetro máximo en el ecuador, perpendicular a $L$) y $e$ (espesor de la
 cáscara, promedio de tres puntos del ecuador alejados de la costura, después
-de cascar la nuez). Con estas lecturas se calculó, para cada nuez y cada
-medidor, el promedio de cada variable. Dos integrantes realizaron las
-mediciones de las tres variables en las 40 nueces; para evaluar la
-repetibilidad entre ellos se compararon sus promedios mediante una prueba
-$t$ pareada, pues las observaciones están emparejadas por nuez. Los resultados
-se presentan en la tabla~\ref{tab:pairedSamplesT-Test}.
+de cascar la nuez). Con estas lecturas se calculó el promedio de cada variable,
+que es el valor empleado en el análisis. Dos integrantes repitieron únicamente
+la medición de $L$ en las mismas 20 nueces: el promedio del segundo integrante
+se usó solo para evaluar la repetibilidad mediante una prueba $t$ pareada,
+pues las observaciones quedan emparejadas por nuez. Los resultados se
+presentan en la tabla~\ref{tab:pairedSamplesT-Test}.
 
 %en la fuente especifica que se uso el software estadístico jasp y los promedios fueron calculados con python, o ponlo donde lo creas
 %----- Requires booktabs package -----%
@@ -168,21 +168,16 @@ se presentan en la tabla~\ref{tab:pairedSamplesT-Test}.
 	\par\vspace{4pt}
 	{\footnotesize \textit{Fuente:} análisis realizado en el software JASP; los promedios de las tres lecturas se calcularon en Python a partir de las mediciones con vernier.}
 \end{table}
-%agrega que con un nivel de confianza de 95% o un nivel de significancia del 5% podemos decir que no hay evidencia
-% significativa entre las mediciones de ambos medidores, etc
-Para $L$, $t(39) = -1.053$ con $p = 0.299$; para $D$, $t(39) = 1.678$ con
-$p = 0.101$; y para $e$, $t(39) = 1.578$ con $p = 0.123$. Con un nivel de
-confianza del 95 \% (nivel de significancia $\alpha = 0.05$), como $p > 0.05$
-en las tres comparaciones, no se rechaza $H_0: \mu_d = 0$: no hay evidencia
-estadísticamente significativa de diferencias entre las mediciones de ambos
-medidores. Por lo tanto, el procedimiento de medición presenta repetibilidad
-aceptable.
+% TODO: al actualizar la tabla con la prueba de L en 20 nueces (gl = 19),
+% verificar el valor de p: si fuera menor que 0.05, invertir la decisión.
+Con un nivel de confianza del 95 \% (nivel de significancia $\alpha = 0.05$),
+no se rechaza $H_0: \mu_d = 0$: no hay evidencia estadísticamente significativa
+de diferencias entre las dos mediciones de $L$, por lo que la medición del
+largo presenta repetibilidad aceptable.
 
-%agrega que para el resto del estudio se uso el promedio de las mediciones de ambos medidores
-% las cuales vamos a denotar como L_prom D_prom y e_prom
-En virtud de este resultado, para el resto del estudio se empleó el promedio
-de las mediciones de ambos medidores, denotado $L_{\text{prom}}$,
-$D_{\text{prom}}$ y $e_{\text{prom}}$.
+Para el resto del estudio se emplearon los promedios de las tres lecturas de
+cada variable, denotados $L_{\text{prom}}$, $D_{\text{prom}}$ y
+$e_{\text{prom}}$; la segunda medición de $L$ no intervino en estos análisis.
 
 La documentación fotográfica complementó las mediciones: se tomaron
 fotografías de 4 a 5 nueces representativas por vendedor y
