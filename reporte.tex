@@ -17,7 +17,7 @@
 
 \documentclass[12pt,letterpaper]{article}
 
-\usepackage[spanish,es-tabla]{babel}
+\usepackage[spanish,es-nodecimaldot]{babel} % los decimales se muestran con punto, no con coma
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[margin=2.5cm]{geometry}   % márgenes de 2.5 cm
@@ -29,8 +29,12 @@
 \usepackage{array}
 \usepackage{caption}
 \usepackage{url}
+\usepackage{booktabs}
 
 \begin{document}
+
+% babel-spanish llama "Cuadro" a las tablas; la rúbrica pide "Tabla"
+\renewcommand{\tablename}{Tabla}
 
 % ---------------------------------------------------------------------
 % PORTADA (NO cuenta dentro de las 5 cuartillas permitidas)
@@ -98,30 +102,104 @@ cáscara, mm). Bajo este diseño, el modelo propuesto para la $i$-ésima nuez es
 \end{equation}
 donde $\beta_0$ es el intercepto, $\beta_1$ y $\beta_2$ son los coeficientes
 parciales de $L$ y de $D$, respectivamente, y $\varepsilon_i$ es el error
-aleatorio. El contraste global evalúa $H_0: \beta_1 = \beta_2 = 0$.
+aleatorio. En primera instancia tenemos como hipótesis nula:
+\begin{equation}
+    \label{eq:hipotesis}
+    H_0: \beta_1 = \beta_2 = 0.
+\end{equation}
 \section{Materiales y método}
+%materiales, nueces, vernier digital con precision de 2 decimales, jasp para el analisis estadístico y python parama menjar el csv y calcular los promedios requeridos
 % TODO: describir (i) el muestreo aleatorio de 20 nueces por vendedor
 % (vendedores A y B, n = 40) y cómo se generaron los números aleatorios;
-% (ii) fecha y precio por kg de cada vendedor; (iii) el procedimiento con
+% se comprom medio kg de cada vendedor, y dentro de cada bolsa se tomaron 20 nueces de manera aleatoria
+% (ii) fecha y precio por kg de cada vendedor;
+% ambos grupos fueron comprados el lunes 23 de noviembre de 2026
+% el primer vendedor tenia un precio de 150 pesos por kg
+% el segundo vendedor tenia un precio de 200 pesos por kg
+% (iii) el procedimiento con
 % el vernier: L = máximo de punta a punta, D = máximo en el ecuador
 % perpendicular a L, e = promedio de 3 lecturas en el ecuador lejos de la
-% costura; (iv) las tres lecturas por variable y el uso de su promedio;
+% costura;
+% se tomo cada medida 3 veces y se registro 
+% (iv) las tres lecturas por variable y el uso de su promedio;
+% despues de tomar la mediciones de todas las nueces por ambos medidores se calculo el promedio de cada nuez por medidor
 % (v) la prueba t pareada de repetibilidad entre dos medidores sobre las
 % mismas 20 nueces (H0: \mu_d = 0); (vi) la toma fotográfica (fondo negro,
 % vista cenital, luz uniforme, regla como escala, 4--5 nueces por
 % vendedor y una cáscara), siguiendo la guía del artículo del chiltepín.
-[Escribir aquí los materiales y el método de muestreo, medición y
-repetibilidad, con el suficiente detalle para poder replicar el estudio.]
+%deja el espacio para las fotos 
+Se compró medio kilogramo de nueces pecanas de cada vendedor: el primero
+cobró 150 pesos por kilogramo y el segundo 200 pesos por kilogramo. Ambos
+grupos se adquirieron el lunes 23 de noviembre de 2026. De cada bolsa se
+tomaron 20 nueces de manera aleatoria, para un total de 40. Las mediciones
+se realizaron con un vernier digital con precisión de dos decimales en
+milímetros. El manejo del archivo CSV y el cálculo de los promedios
+requeridos se hicieron en Python, y el análisis estadístico en JASP.
 
-% TODO: prueba t pareada de repetibilidad. Completar la diferencia media,
-% t, gl, p y la decisión sobre H0: \mu_d = 0. No inventar valores: tomarlos
-% del archivo .jasp.
-\begin{equation}
-    t = \frac{\bar{d}}{s_d / \sqrt{n}}, \qquad gl = n - 1,
-    \label{eq:t-pareada}
-\end{equation}
-% TODO: redactar: "Con t([gl]) = [t], p = [p], se [rechaza / no se rechaza]
-% H0; por lo tanto, [conclusión sobre la repetibilidad]."
+A cada nuez se le tomaron tres veces las mediciones de $L$ (distancia máxima
+de punta a punta), $D$ (diámetro máximo en el ecuador, perpendicular a $L$) y
+$e$ (espesor de la cáscara, medido en tres puntos del ecuador lejos de la
+costura, después de cascar la nuez). Las tres lecturas de cada variable se
+registraron y, una vez medidas todas las nueces por ambos medidores, se
+calculó el promedio de cada nuez por medidor, que es el valor empleado en el
+análisis de repetibilidad. Para evaluar la repetibilidad, dos integrantes
+midieron las tres variables en los dos grupos de 20 nueces y se aplicó la
+prueba $t$ pareada para comparar sus mediciones.
+
+%en la fuente especifica que se uso el software estadístico jasp y los promedios fueron calculados con python, o ponlo donde lo creas
+%----- Requires booktabs package -----%
+
+\begin{table}[h]
+	\centering
+	\caption{Paired Samples T-Test}
+	\label{tab:pairedSamplesT-Test}
+	{
+		\begin{tabular}{lrrrrr}
+			\toprule
+			Measure 1 &  & Measure 2 & t & df & p  \\
+			\cmidrule[0.4pt]{1-6}
+			L\_Med1\_prom & - & L\_Med2\_prom & $-1.053$ & $39$ & $0.299$  \\
+			D\_Med1\_prom & - & D\_Med2\_prom & $1.678$ & $39$ & $0.101$  \\
+			e\_Med1\_prom & - & e\_Med2\_prom & $1.578$ & $39$ & $0.123$  \\
+			\bottomrule
+			% \addlinespace[1ex]
+			% \multicolumn{6}{p{\linewidth}}{\textit{Note.} Student's t-test.} \\
+		\end{tabular}
+	}
+	\par\vspace{4pt}
+	{\footnotesize \textit{Fuente:} análisis realizado en el software JASP; los promedios de las tres lecturas se calcularon en Python a partir de las mediciones con vernier.}
+\end{table}
+%agrega que con un nivel de confianza de 95% o un nivel de significancia del 5% podemos decir que no hay evidencia
+% significativa entre las mediciones de ambos medidores, etc
+Para $L$, $t(39) = -1.053$ con $p = 0.299$; para $D$, $t(39) = 1.678$ con
+$p = 0.101$; y para $e$, $t(39) = 1.578$ con $p = 0.123$. Con un nivel de
+confianza del 95 \% (nivel de significancia $\alpha = 0.05$), como $p > 0.05$
+en las tres comparaciones, no se rechaza $H_0: \mu_d = 0$: no hay evidencia
+estadísticamente significativa de diferencias entre las mediciones de ambos
+medidores. Por lo tanto, el procedimiento de medición presenta repetibilidad
+aceptable.
+
+%agrega que para el resto del estudio se uso el promedio de las mediciones de ambos medidores
+% las cuales vamos a denotar como L_prom D_prom y e_prom
+
+
+Además, se tomaron fotografías de 4 a 5 nueces representativas por vendedor y
+de una cáscara, sobre fondo negro, con toma cenital, luz uniforme y una regla
+como escala, siguiendo la guía del artículo del chiltepín.
+
+% Espacio reservado para insertar las fotografías (4--5 nueces por vendedor
+% y una cáscara). Reemplazar por \includegraphics en un entorno figure.
+\begin{figure}[htbp]
+    \centering
+    \fbox{\parbox{.78\linewidth}{\centering\vspace{2cm}
+        [Insertar aquí las fotografías de las nueces y la cáscara]
+        \vspace{2cm}}}
+    \caption{Fotografías de nueces representativas y cáscara. Fondo negro, toma cenital y regla como escala.}
+    \label{fig:fotos}
+    \par\vspace{4pt}
+    {\footnotesize \textit{Fuente:} fotografías originales del equipo.}
+\end{figure}
+
 
 \section{Resultados}
 

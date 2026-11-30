@@ -26,16 +26,20 @@ Análisis requeridos en JASP: descriptiva por vendedor (media, mediana, DE, mín
   - Verificado contra el .xlsx: 0 errores.
 - `ProyectoFinalDatos.csv.bak`: copia del CSV original en formato largo (`Medidor, Parametro, Proveedor, Nuez, Medida`, 240 filas). No borrar.
 - `oppie proyecto - Hoja 1.csv`: exportación plana del Excel con la estructura original (útil como referencia).
-- `ProyectoFinalDatos.jasp`: **no tiene análisis guardados** (`analyses.json` está vacío); solo contiene los datos en `internal.sqlite`. Hay que generar los análisis para que el reporte pueda copiar los valores.
+- `ProyectoFinalDatos.jasp`: el usuario ya guardó los análisis (`analyses.json` tiene ~70 KB; entre otros, `TTestPairedSamples`). Los valores del reporte se copian de aquí.
 
-## Estado del reporte (`presentacion.tex`)
+## Estado del reporte (`reporte.tex`)
 
-Aunque se llama `presentacion.tex`, contiene el **reporte escrito**. Formato ya implementado: carta, márgenes 2.5 cm, 12 pt, interlineado 1.15, portada separada con `\newpage`, máximo 5 cuartillas sin contar portada (actualmente 5 páginas contando portada = 4 de contenido). Paquetes: babel spanish, geometry, setspace, amsmath, graphicx, booktabs, array, caption, url.
+El archivo antes se llamaba `presentacion.tex`; ahora es **`reporte.tex`**. Formato ya implementado: carta, márgenes 2.5 cm, 12 pt, interlineado 1.15, portada separada con `\newpage`, máximo 5 cuartillas sin contar portada (actualmente **6 páginas contando portada = 5 de contenido**, justo en el límite). Paquetes: babel spanish, geometry, setspace, amsmath, graphicx, booktabs, array, caption, url. Decimales siempre con punto, nunca con coma: `babel` se carga como `\usepackage[spanish,es-nodecimaldot]{babel}`; sin esa opción, babel convierte `.` seguido de dígito en coma en el PDF aunque el `.tex` tenga puntos.
 
 - **Introducción**: ya escrita y mejorada. Incluye nombre científico en `\emph{}`, preguntas, objetivos, muestreo, repetibilidad, definición de variables con unidades y la ecuación del modelo con etiqueta `eq:modelo`. Sin afirmaciones causales.
-- **Pendiente**: materiales y método, resultados (tablas de descriptiva, t, Pearson y regresión; figura de diagramas de caja), discusión (con limitaciones, sin causalidad ni extrapolación), conclusiones y referencias APA (artículo del chiltepín, guía de JASP). Esas secciones tienen marcadores `[ ]` y comentarios `% TODO:` que indican qué va en cada una.
-- Las tablas y figuras ya están numeradas con `\caption`, título, unidades (mm) y línea `_Fuente:_`. La figura usa un recuadro temporal: reemplazar por `\includegraphics`.
-- Compilación verificada con `pdflatex -interaction=nonstopmode -halt-on-error presentacion.tex`.
+- **Materiales y método**: ya redactado siguiendo los comentarios del usuario en el propio `.tex`: compra de medio kg por vendedor el lunes 23 de noviembre de 2026 (150 $/kg el primero, 200 $/kg el segundo), 20 nueces aleatorias de cada bolsa, vernier digital (0.01 mm), Python para CSV y promedios, JASP para el análisis, tres lecturas por variable promediadas por nuez y por medidor, repetibilidad y fotografías. Incluye un entorno `figure` reservado para las fotos (`fig:fotos`).
+- **Prueba $t$ pareada**: el usuario insertó la tabla correcta (`tab:pairedSamplesT-Test`, `df = 39`, 3 parejas `L_Med1_prom`/`L_Med2_prom`, `D_Med1_prom`/`D_Med2_prom`, `e_Med1_prom`/`e_Med2_prom`). Solo se le añadió la fuente (JASP + promedios en Python) y se completó la conclusión: $L$: $t=-1.053$, $p=0.299$; $D$: $t=1.678$, $p=0.101$; $e$: $t=1.578$, $p=0.123$. Con nivel de confianza del 95 \% ($\alpha=0.05$), como $p>0.05$, no se rechaza $H_0:\mu_d=0$: no hay evidencia estadísticamente significativa de diferencias entre ambos medidores; repetibilidad aceptable. La tabla del usuario se conserva tal cual.
+- **Pendiente**: resultados (tablas de descriptiva, t, Pearson y regresión; figura de diagramas de caja), discusión (con limitaciones, sin causalidad ni extrapolación), conclusiones y referencias APA (artículo del chiltepín, guía de JASP). Esas secciones tienen marcadores `[ ]` y comentarios `% TODO:` que indican qué va en cada una.
+- Las tablas y figuras ya están numeradas con `\caption`, título, unidades (mm) y línea `_Fuente:_`. Las dos figuras (fotos y diagramas de caja) usan recuadros temporales: reemplazar por `\includegraphics`.
+- `babel-spanish` llama “Cuadro” a las tablas por defecto; se corrigió con `\renewcommand{\tablename}{Tabla}` justo después de `\begin{document}` (en el preámbulo no funciona, porque babel lo sobrescribe). El PDF ya muestra “Tabla 1” a “Tabla 5”.
+- **Límite de edición**: el usuario colocó `%no modifiques nada de aqui en adelante` (actualmente línea 193), después de la tabla y conclusión de la $t$ pareada. No cambiar nada desde esa marca en adelante sin autorización explícita.
+- Compilación verificada con `pdflatex -interaction=nonstopmode -halt-on-error reporte.tex`.
 
 ## Reglas importantes
 

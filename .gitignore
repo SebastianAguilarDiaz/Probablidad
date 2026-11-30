@@ -1,0 +1,6 @@
+# Archivos generados al compilar LaTeX
+*.aux
+*.log
+*.synctex.gz
+/reporte.pdf
+/presentacion.pdf
