@@ -201,6 +201,28 @@ artículo del chiltepín.
 % TODO: tabla por vendedor con media, mediana, desviación estándar,
 % mínimo y máximo de L, D y e. Tomar los valores del archivo .jasp.
 % La tabla debe estar numerada, llevar título, unidades (mm) y fuente.
+
+\begin{table}[h]
+	\centering
+	\caption{Descriptive Statistics}
+	\label{tab:descriptiveStatistics}
+	{
+		\begin{tabular}{lrrrrrr}
+			\toprule
+			\multicolumn{1}{c}{} & \multicolumn{2}{c}{L\_prom} & \multicolumn{2}{c}{D\_prom} & \multicolumn{2}{c}{e\_prom} \\
+			\cline{2-3}\cline{4-5}\cline{6-7}
+			Vendedor & $1$ & $2$ & $1$ & $2$ & $1$ & $2$  \\
+			\cmidrule[0.4pt]{1-7}
+			Median & $38.29$ & $38.34$ & $18.41$ & $19.19$ & $0.8600$ & $0.8300$  \\
+			Mean (arithmetic) & $37.57$ & $38.54$ & $18.32$ & $19.17$ & $0.8215$ & $0.8245$  \\
+			Std. Deviation & $2.679$ & $2.171$ & $0.8202$ & $0.9898$ & $0.1446$ & $0.1134$  \\
+			Minimum & $30.37$ & $34.79$ & $16.13$ & $16.69$ & $0.5400$ & $0.6300$  \\
+			Maximum & $41.53$ & $42.89$ & $20.15$ & $21.17$ & $1.130$ & $1.010$  \\
+			\bottomrule
+		\end{tabular}
+	}
+\end{table}
+
 \begin{table}[htbp]
     \centering
     \caption{Estadística descriptiva de largo ($L$), diámetro ($D$) y espesor de cáscara ($e$) por vendedor. Unidades: mm.}
