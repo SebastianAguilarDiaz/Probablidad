@@ -82,7 +82,7 @@ datos para análisis posteriores.
 
 A partir de lo anterior se plantean dos preguntas de investigación:
 ¿se puede predecir el espesor de la cáscara a partir del largo y del
-diámetro ecuatorial?, y ¿difieren las nueces de los vendedores 1 y 2 en estas
+diámetro ecuatorial?, y ¿difieren las nueces de los vendedores A y B en estas
 variables? Para responderlas se propone: (i) describir $L$, $D$ y $e$ por
 vendedor; (ii) comparar sus medias con pruebas $t$ de muestras
 independientes; (iii) analizar las asociaciones lineales mediante
@@ -112,7 +112,7 @@ aleatorio. La hipótesis nula del modelo es
 \section{Materiales y método}
 %materiales, nueces, vernier digital con precision de 2 decimales, jasp para el analisis estadístico y python parama menjar el csv y calcular los promedios requeridos
 % TODO: describir (i) el muestreo aleatorio de 20 nueces por vendedor
-% (vendedores 1 y 2, n = 40) y cómo se generaron los números aleatorios;
+% (vendedores A y B, n = 40) y cómo se generaron los números aleatorios;
 % se comprom medio kg de cada vendedor, y dentro de cada bolsa se tomaron 20 nueces de manera aleatoria
 % (ii) fecha y precio por kg de cada vendedor;
 % ambos grupos fueron comprados el lunes 23 de noviembre de 2026
@@ -129,8 +129,8 @@ aleatorio. La hipótesis nula del modelo es
 % vista cenital, luz uniforme, regla como escala, 4--5 nueces por
 % vendedor y una cáscara), siguiendo la guía del artículo del chiltepín.
 %deja el espacio para las fotos 
-Se compró medio kilogramo de nueces pecanas a cada vendedor: el vendedor 1
-cobró 150 pesos por kilogramo y el vendedor 2, 200 pesos. Ambos grupos se
+Se compró medio kilogramo de nueces pecanas a cada vendedor: el vendedor A
+cobró 150 pesos por kilogramo y el vendedor B, 200 pesos. Ambos grupos se
 adquirieron el lunes 23 de noviembre de 2026. De cada bolsa se tomaron
 20 nueces de manera aleatoria, para un total de 40. Las mediciones se
 realizaron con un vernier digital de 0.01 mm de resolución. El manejo del
@@ -210,7 +210,7 @@ Todas las mediciones se expresan en milímetros (mm).
 			\toprule
 			\multicolumn{1}{c}{} & \multicolumn{2}{c}{L\_prom (mm)} & \multicolumn{2}{c}{D\_prom (mm)} & \multicolumn{2}{c}{e\_prom (mm)} \\
 			\cline{2-3}\cline{4-5}\cline{6-7}
-			Vendedor & $1$ & $2$ & $1$ & $2$ & $1$ & $2$  \\
+			Vendedor & $A$ & $B$ & $A$ & $B$ & $A$ & $B$  \\
 			\cmidrule[0.4pt]{1-7}
 			Mediana & $38.29$ & $38.34$ & $18.41$ & $19.19$ & $0.8600$ & $0.8300$  \\
 			Media (aritmética) & $37.57$ & $38.54$ & $18.32$ & $19.17$ & $0.8215$ & $0.8245$  \\
@@ -238,15 +238,15 @@ Todas las mediciones se expresan en milímetros (mm).
 
 \needspace{8cm}
 \subsection{Pruebas $t$ de muestras independientes}
-Para cada variable se contrastó $H_0: \mu_1 = \mu_2$ (las medias poblacionales
-de los vendedores 1 y 2 son iguales) frente a $H_1: \mu_1 \neq \mu_2$ (las
+Para cada variable se contrastó $H_0: \mu_A = \mu_B$ (las medias poblacionales
+de los vendedores A y B son iguales) frente a $H_1: \mu_A \neq \mu_B$ (las
 medias son diferentes), con un nivel de significancia $\alpha = 0.05$ y
 $gl = 38$. Los resultados se presentan en la
 tabla~\ref{tab:independentSamplesT-Test}.
 
 \begin{table}[H]
 	\centering
-	\caption{Prueba $t$ de muestras independientes entre vendedores 1 y 2 ($gl = 38$).}
+	\caption{Prueba $t$ de muestras independientes entre vendedores A y B ($gl = 38$).}
 	\label{tab:independentSamplesT-Test}
 	{
 		\begin{tabular}{lrrr}
@@ -266,9 +266,8 @@ Con $\alpha = 0.05$, no se rechaza $H_0$ para $L$ ($p = 0.213$) ni para $e$
 ($p = 0.942$): en estas 40 nueces no hay evidencia de diferencias entre los
 vendedores en el largo ni en el espesor de la cáscara. Para $D$
 ($p = 0.005 < 0.05$) sí se rechaza $H_0$: los datos muestran una diferencia en
-el diámetro ecuatorial, con una media mayor en el vendedor 2 (19.17 mm) que en
-el vendedor 1 (18.32 mm). Esta conclusión se refiere solo a la muestra
-analizada y no establece causalidad.
+el diámetro ecuatorial, con una media mayor en el vendedor B (19.17 mm) que en
+el vendedor A (18.32 mm).
 
 \needspace{6cm}
 \subsection{Correlaciones de Pearson}
