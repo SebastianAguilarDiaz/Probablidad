@@ -155,7 +155,7 @@ Los resultados se presentan en la tabla~\ref{tab:pairedSamplesT-Test}.
 			\toprule
 			Measure 1 &  & Measure 2 & t & df & p  \\
 			\cmidrule[0.4pt]{1-6}
-			L\_prom & - & L\_Med2\_prom & $1.406$ & $19$ & $.176$  \\
+			L\_prom (mm) & - & L\_Med2\_prom (mm) & $1.406$ & $19$ & $.176$  \\
 			\bottomrule
 			% \addlinespace[1ex]
 			% \multicolumn{6}{p{\linewidth}}{\textit{Note.} Student's t-test.} \\
@@ -207,7 +207,7 @@ Todas las mediciones se expresan en milímetros (mm).
 	{
 		\begin{tabular}{lrrrrrr}
 			\toprule
-			\multicolumn{1}{c}{} & \multicolumn{2}{c}{L\_prom} & \multicolumn{2}{c}{D\_prom} & \multicolumn{2}{c}{e\_prom} \\
+			\multicolumn{1}{c}{} & \multicolumn{2}{c}{L\_prom (mm)} & \multicolumn{2}{c}{D\_prom (mm)} & \multicolumn{2}{c}{e\_prom (mm)} \\
 			\cline{2-3}\cline{4-5}\cline{6-7}
 			Vendedor & $1$ & $2$ & $1$ & $2$ & $1$ & $2$  \\
 			\cmidrule[0.4pt]{1-7}
@@ -228,7 +228,7 @@ Todas las mediciones se expresan en milímetros (mm).
     \includegraphics[width=.55\linewidth]{imagenes/boxplot_L}\par\vspace{4pt}
     \includegraphics[width=.55\linewidth]{imagenes/boxplot_D}\par\vspace{4pt}
     \includegraphics[width=.55\linewidth]{imagenes/boxplot_e}
-    \caption{Diagramas de caja de $L$, $D$ y $e$ por vendedor. Unidades: mm.}
+    \caption{Diagramas de caja de $L$ (mm), $D$ (mm) y $e$ (mm) por vendedor.}
     \label{fig:cajas}
     \par\vspace{4pt}
     {\footnotesize \textit{Fuente:} elaboración propia con base en las mediciones; generada en JASP.}
@@ -261,7 +261,7 @@ Todas las mediciones se expresan en milímetros (mm).
 % H0: \rho = 0. Tomar los valores del .jasp.
 \begin{table}[htbp]
     \centering
-    \caption{Correlaciones de Pearson entre $L$, $D$ y $e$ (IC 95\%).}
+    \caption{Correlaciones de Pearson entre $L$, $D$ y $e$ (mm), con IC 95\%.}
     \label{tab:pearson}
     \begin{tabular}{lccc}
         \toprule
@@ -291,7 +291,7 @@ Todas las mediciones se expresan en milímetros (mm).
 \end{equation}
 \begin{table}[htbp]
     \centering
-    \caption{Contraste global y coeficientes de la regresión múltiple ($e$ como variable dependiente).}
+    \caption{Contraste global y coeficientes de la regresión múltiple ($e$, $L$ y $D$ en mm; $e$ como variable dependiente).}
     \label{tab:regresion}
     \begin{tabular}{lccccc}
         \toprule
