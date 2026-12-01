@@ -157,7 +157,7 @@ Los resultados se presentan en la tabla~\ref{tab:pairedSamplesT-Test}.
 			\toprule
 			Medición 1 &  & Medición 2 & $t$ & $gl$ & $p$  \\
 			\cmidrule[0.4pt]{1-6}
-			L\_prom (mm) & - & L\_Med2\_prom (mm) & $1.406$ & $19$ & $.176$  \\
+			L\_prom (mm) & - & L\_Med2\_prom (mm) & $1.406$ & $19$ & $0.176$  \\
 			\bottomrule
 		\end{tabular}
         }
@@ -185,9 +185,9 @@ artículo del chiltepín.
 % y una cáscara). Reemplazar por \includegraphics en un entorno figure.
 \begin{figure}[htbp]
     \centering
-    \fbox{\parbox{.78\linewidth}{\centering\vspace{2cm}
+    \fbox{\parbox{0.78\linewidth}{\centering\vspace{1cm}
         [Insertar aquí las fotografías de las nueces y la cáscara]
-        \vspace{2cm}}}
+        \vspace{1cm}}}
     \caption{Fotografías de nueces representativas y cáscara. Fondo negro, toma cenital y regla como escala.}
     \label{fig:fotos}
     \par\vspace{4pt}
@@ -226,10 +226,10 @@ Todas las mediciones se expresan en milímetros (mm).
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=.42\linewidth]{imagenes/boxplot_L}\hfill
-    \includegraphics[width=.42\linewidth]{imagenes/boxplot_D}
+    \includegraphics[width=0.42\linewidth]{imagenes/boxplot_L}\hfill
+    \includegraphics[width=0.42\linewidth]{imagenes/boxplot_D}
     \par\vspace{6pt}
-    \includegraphics[width=.48\linewidth]{imagenes/boxplot_e}
+    \includegraphics[width=0.48\linewidth]{imagenes/boxplot_e}
     \caption{Diagramas de caja de $L$ (mm), $D$ (mm) y $e$ (mm) por vendedor.}
     \label{fig:cajas}
     \par\vspace{4pt}
@@ -253,9 +253,9 @@ tabla~\ref{tab:independentSamplesT-Test}.
 			\toprule
 			Variable & $t$ & $gl$ & $p$  \\
 			\cmidrule[0.4pt]{1-4}
-			L\_prom (mm) & $-1.266$ & $38$ & $.213$  \\
-			D\_prom (mm) & $-2.948$ & $38$ & $.005$  \\
-			e\_prom (mm) & $-0.0730$ & $38$ & $.942$  \\
+			L\_prom (mm) & $-1.266$ & $38$ & $0.213$  \\
+			D\_prom (mm) & $-2.948$ & $38$ & $0.005$  \\
+			e\_prom (mm) & $-0.0730$ & $38$ & $0.942$  \\
 			\bottomrule
 		\end{tabular}
 	}
@@ -288,9 +288,9 @@ confianza al 95 \% se presentan en la tabla~\ref{tab:pearson}.
 			\toprule
 			Variable 1 &  & Variable 2 & $r$ de Pearson & $p$ & IC 95\% inf. & IC 95\% sup.  \\
 			\cmidrule[0.4pt]{1-7}
-			L\_prom (mm) & -- & D\_prom (mm) & $0.4871$ & $.0014$ & $0.2070$ & $0.6934$  \\
-			L\_prom (mm) & -- & e\_prom (mm) & $0.3119$ & $.0501$ & $0.0004$ & $0.5682$  \\
-			D\_prom (mm) & -- & e\_prom (mm) & $0.1976$ & $.2217$ & $-0.1214$ & $0.4796$  \\
+			L\_prom (mm) & -- & D\_prom (mm) & $0.4871$ & $0.0014$ & $0.2070$ & $0.6934$  \\
+			L\_prom (mm) & -- & e\_prom (mm) & $0.3119$ & $0.0501$ & $0.0004$ & $0.5682$  \\
+			D\_prom (mm) & -- & e\_prom (mm) & $0.1976$ & $0.2217$ & $-0.1214$ & $0.4796$  \\
 			\bottomrule
 		\end{tabular}
 	}
@@ -308,41 +308,67 @@ significativa.
 
 \needspace{9cm}
 \subsection{Regresión lineal múltiple}
-% TODO: ajuste global con H0: \beta_1 = \beta_2 = 0; reportar F(2, 37), p,
-% R^2 y R^2 ajustado. Después los coeficientes con EE, t(37), p e IC 95\%.
-\begin{equation}
-    \hat{e}_i = \hat{\beta}_0 + \hat{\beta}_1 L_i + \hat{\beta}_2 D_i,
-    \label{eq:ajuste}
-\end{equation}
-% TODO: sustituir los marcadores por los coeficientes estimados, con unidades:
-% \hat{\beta}_0 en mm; \hat{\beta}_1 y \hat{\beta}_2 en mm de e por mm de L o D.
-\begin{equation}
-    \hat{e}_i = [\hat{\beta}_0] + [\hat{\beta}_1] L_i + [\hat{\beta}_2] D_i.
-    \label{eq:ajuste-valores}
-\end{equation}
+Se ajustó el modelo de la ecuación~\eqref{eq:modelo} por mínimos cuadrados,
+con la hipótesis nula global $H_0:\beta_1=\beta_2=0$ y
+$H_0:\beta_j=0$ para cada coeficiente ($\alpha=0.05$). El modelo estimado fue
+$\hat{e}_i = 0.1166 + 0.0148\,L_i + 0.0077\,D_i$, donde $\hat{\beta}_0$ está en
+mm y $\hat{\beta}_1$, $\hat{\beta}_2$ en mm de $e$ por mm de $L$ o $D$
+(tabla~\ref{tab:regresion}).
+
 \begin{table}[H]
     \centering
-    \caption{Contraste global y coeficientes de la regresión múltiple ($e$, $L$ y $D$ en mm; $e$ como variable dependiente).}
+    \caption{Regresión lineal múltiple: hipótesis nula global y coeficientes ($e$, $L$ y $D$ en mm).}
     \label{tab:regresion}
-    \begin{tabular}{lccccc}
+    {
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lrrrrrr}
         \toprule
-        Término & $\hat{\beta}$ & EE & $t(37)$ & $p$ & IC 95\% \\
+        Término & $\hat{\beta}$ & Error estándar & $t(37)$ & $p$ & IC 95\% inf. & IC 95\% sup. \\
+        \cmidrule[0.4pt]{1-7}
+        Intercepto ($\hat{\beta}_0$) & $0.1166$ & $0.4043$ & $0.2885$ & $0.7746$ & $-0.7026$ & $0.9359$ \\
+        $L$ ($\hat{\beta}_1$) & $0.0148$ & $0.0093$ & $1.5831$ & $0.1219$ & $-0.0041$ & $0.0337$ \\
+        $D$ ($\hat{\beta}_2$) & $0.0077$ & $0.0230$ & $0.3351$ & $0.7395$ & $-0.0390$ & $0.0544$ \\
         \midrule
-        Intercepto $\hat{\beta}_0$ & [ ] & [ ] & [ ] & [ ] & [ [ ], [ ] ] \\
-        $L$ ($\hat{\beta}_1$) & [ ] & [ ] & [ ] & [ ] & [ [ ], [ ] ] \\
-        $D$ ($\hat{\beta}_2$) & [ ] & [ ] & [ ] & [ ] & [ [ ], [ ] ] \\
-        \midrule
-        $F(2,37)$ & [ ] & $p$ & [ ] & $R^2$ & [ ] \\
-        $R^2$ ajustado & [ ] & & & & \\
+        \multicolumn{7}{l}{Hipótesis nula global $H_0:\beta_1=\beta_2=0$: $F(2,37)=2.0554$, $p=0.1424$, $R^2=0.1000$, $R^2_{\text{aj}}=0.0513$} \\
+        \bottomrule
+    \end{tabular}
+    }
+    \par\vspace{4pt}
+    {\footnotesize \textit{Fuente:} análisis realizado en el software JASP.}
+\end{table}
+
+Con $\alpha=0.05$ no se rechaza $H_0:\beta_1=\beta_2=0$
+($F(2,37)=2.0554$, $p=0.1424$): $L$ y $D$ en conjunto no explican de forma
+significativa el espesor y solo describen cerca del 10\,\% de su variabilidad
+($R^2=0.1000$; $R^2$ ajustado $=0.0513$). Tampoco se rechaza
+$H_0:\beta_j=0$ para $L$ ($\hat{\beta}_1=0.0148$, $p=0.1219$) ni para $D$
+($\hat{\beta}_2=0.0077$, $p=0.7395$). Con el diámetro fijo, cada milímetro más
+de largo se asocia con $0.0148$ mm más de espesor; con el largo fijo, cada
+milímetro más de diámetro con $0.0077$ mm más. Para la nuez mediana de cada
+vendedor se usaron las medianas de $L$ y $D$, dentro
+del rango observado y sin extrapolar; el modelo se evaluó así:
+\begin{align}
+    \hat{e}_{A} &= 0.1166 + 0.0148(38.29) + 0.0077(18.41) = 0.825\ \text{mm},
+    \label{eq:predA}\\
+    \hat{e}_{B} &= 0.1166 + 0.0148(38.34) + 0.0077(19.19) = 0.832\ \text{mm}.
+    \label{eq:predB}
+\end{align}
+
+\begin{table}[H]
+    \centering
+    \caption{Evaluación del modelo en la nuez mediana de cada vendedor ($L$, $D$ y $\hat{e}$ en mm).}
+    \label{tab:prediccion}
+    \begin{tabular}{lrrr}
+        \toprule
+        Vendedor & $L$ (mm) & $D$ (mm) & $\hat{e}$ (mm) \\
+        \cmidrule[0.4pt]{1-4}
+        A & $38.29$ & $18.41$ & $0.825$ \\
+        B & $38.34$ & $19.19$ & $0.832$ \\
         \bottomrule
     \end{tabular}
     \par\vspace{4pt}
-    {\footnotesize \textit{Fuente:} [resultados del archivo \texttt{ProyectoFinalDatos.jasp}].}
+    {\footnotesize \textit{Fuente:} elaboración propia con el modelo ajustado en JASP.}
 \end{table}
-% TODO: interpretar \hat{\beta}_1 como el cambio medio de e (mm) por cada mm
-% de L manteniendo D fijo (y análogamente \hat{\beta}_2). Predecir \hat{e}
-% para la nuez mediana de cada vendedor, SIN extrapolar fuera del rango
-% observado. Reportar la predicción con sus unidades (mm).
 
 \section{Discusión}
 % TODO: interpretar los resultados en relación con las preguntas de
@@ -352,14 +378,13 @@ significativa.
 % (tamaño de muestra, rango de valores, error de medición, generalización
 % solo a vendedores muestreados) y evitar afirmaciones causales o
 % extrapolaciones.
-[Escribir aquí la discusión: significado de los hallazgos, concordancia con
-estudios previos, limitaciones y alcance de las conclusiones.]
+[Discusión pendiente: significado, limitaciones y alcance.]
 
 \section{Conclusiones}
 % TODO: responder de forma directa a las dos preguntas de investigación:
 % (1) ¿se puede predecir e con L y D? (2) ¿difieren las nueces de los dos
 % vendedores? Además, concluir sobre la repetibilidad. Sin extrapolaciones.
-[Escribir aquí las conclusiones, enumeradas o en párrafos breves.]
+[Conclusiones pendientes.]
 
 % El entorno thebibliography genera por sí mismo el encabezado "Referencias",
 % por eso no se repite con \section.
