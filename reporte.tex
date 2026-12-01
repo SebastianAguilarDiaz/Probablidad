@@ -80,24 +80,11 @@ cuantitativa entre estas dimensiones y el espesor permitiría estimarlo sin
 cascar cada nuez, lo cual facilitaría la clasificación y la recolección de
 datos para análisis posteriores.
 
-A partir de lo anterior se plantean dos preguntas de investigación:
-¿se puede predecir el espesor de la cáscara a partir del largo y del
-diámetro ecuatorial?, y ¿difieren las nueces de los vendedores A y B en estas
-variables? Para responderlas se propone: (i) describir $L$, $D$ y $e$ por
-vendedor; (ii) comparar sus medias con pruebas $t$ de muestras
-independientes; (iii) analizar las asociaciones lineales mediante
-correlaciones de Pearson; y (iv) ajustar un modelo de regresión lineal
-múltiple que permita predecir el espesor dentro del rango observado, sin
-extrapolar.
+Se plantean las siguientes preguntas de investigación: ¿se puede predecir el
+espesor de la cáscara a partir del largo y del diámetro ecuatorial?, y
+¿difieren las nueces de los vendedores A y B en estas variables?
 
-Las variables consideradas son $L$ (largo máximo de punta a punta, mm), $D$
-(diámetro ecuatorial máximo, perpendicular a $L$, mm) y $e$ (espesor de
-cáscara, mm). Se seleccionaron aleatoriamente 20 nueces de cada vendedor
-($n = 40$) y se tomaron tres lecturas de cada variable con un vernier; su
-promedio se empleó como valor de análisis. Dos integrantes repitieron la
-medición de $L$ en las mismas 20 nueces para evaluar la repetibilidad con una
-prueba $t$ pareada. Bajo este diseño, el modelo propuesto para la $i$-ésima
-nuez es
+Bajo este diseño, el modelo propuesto para la $i$-ésima nuez es
 \begin{equation}
     e_i = \beta_0 + \beta_1 L_i + \beta_2 D_i + \varepsilon_i,
     \label{eq:modelo}
@@ -137,14 +124,7 @@ realizaron con un vernier digital de 0.01 mm de resolución. El manejo del
 archivo CSV y el cálculo de los promedios se hicieron en Python, y el análisis
 estadístico, en JASP.
 
-A cada nuez se le midieron tres veces $L$ (distancia máxima de punta a punta),
-$D$ (diámetro máximo en el ecuador, perpendicular a $L$) y $e$ (espesor de la
-cáscara, promedio de tres puntos del ecuador alejados de la costura, después
-de cascar la nuez). Con estas lecturas se calculó el promedio de cada variable,
-que es el valor empleado en el análisis. Dos integrantes repitieron únicamente
-la medición de $L$ en las mismas 20 nueces: el promedio del segundo integrante
-se usó solo para evaluar la repetibilidad mediante una prueba $t$ pareada.
-Los resultados se presentan en la tabla~\ref{tab:pairedSamplesT-Test}.
+A cada nuez se midieron tres veces $L$, $D$ y $e$: $L$ como la máxima distancia de punta a punta, $D$ como el máximo en el ecuador, perpendicular a $L$, y $e$ como el promedio de tres puntos del ecuador lejos de la costura, tras cascar; se usaron los promedios. Dos integrantes midieron $L$ de nuevo en las 20 nueces del vendedor A para repetibilidad con prueba $t$ pareada ($\alpha=0.05$): $H_0:\mu_d=0$ vs.\ $H_1:\mu_d\neq 0$, con $d$ la diferencia por nuez; en JASP, $t(19)=1.406$, $gl=19$, $p=0.176$ (tabla~\ref{tab:pairedSamplesT-Test}), sin diferencia sistemática.
 
 %en la fuente especifica que se uso el software estadístico jasp y los promedios fueron calculados con python, o ponlo donde lo creas
 
@@ -185,9 +165,8 @@ artículo del chiltepín.
 % y una cáscara). Reemplazar por \includegraphics en un entorno figure.
 \begin{figure}[htbp]
     \centering
-    \fbox{\parbox{0.78\linewidth}{\centering\vspace{1cm}
-        [Insertar aquí las fotografías de las nueces y la cáscara]
-        \vspace{1cm}}}
+    \fbox{\parbox[c][6cm][c]{0.80\linewidth}{\centering
+        [Insertar aquí las fotografías de las nueces y la cáscara]}}
     \caption{Fotografías de nueces representativas y cáscara. Fondo negro, toma cenital y regla como escala.}
     \label{fig:fotos}
     \par\vspace{4pt}
@@ -197,7 +176,6 @@ artículo del chiltepín.
 
 \section{Resultados}
 
-\needspace{7cm}
 \subsection{Estadística descriptiva}
 Todas las mediciones se expresan en milímetros (mm).
 
@@ -226,17 +204,15 @@ Todas las mediciones se expresan en milímetros (mm).
 
 \begin{figure}[!htb]
     \centering
-    \includegraphics[width=0.42\linewidth]{imagenes/boxplot_L}\hfill
-    \includegraphics[width=0.42\linewidth]{imagenes/boxplot_D}
-    \par\vspace{6pt}
-    \includegraphics[width=0.48\linewidth]{imagenes/boxplot_e}
+    \includegraphics[width=0.31\linewidth]{imagenes/boxplot_L}\hfill
+    \includegraphics[width=0.31\linewidth]{imagenes/boxplot_D}\hfill
+    \includegraphics[width=0.31\linewidth]{imagenes/boxplot_e}
     \caption{Diagramas de caja de $L$ (mm), $D$ (mm) y $e$ (mm) por vendedor.}
     \label{fig:cajas}
     \par\vspace{4pt}
     {\footnotesize \textit{Fuente:} elaboración propia con base en las mediciones; generada en JASP.}
 \end{figure}
 
-\needspace{8cm}
 \subsection{Pruebas $t$ de muestras independientes}
 Para cada variable se contrastó $H_0: \mu_A = \mu_B$ (las medias poblacionales
 de los vendedores A y B son iguales) frente a $H_1: \mu_A \neq \mu_B$ (las
@@ -244,7 +220,7 @@ medias son diferentes), con un nivel de significancia $\alpha = 0.05$ y
 $gl = 38$. Los resultados se presentan en la
 tabla~\ref{tab:independentSamplesT-Test}.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 	\centering
 	\caption{Prueba $t$ de muestras independientes entre vendedores A y B ($gl = 38$).}
 	\label{tab:independentSamplesT-Test}
@@ -269,7 +245,6 @@ vendedores en el largo ni en el espesor de la cáscara. Para $D$
 el diámetro ecuatorial, con una media mayor en el vendedor B (19.17 mm) que en
 el vendedor A (18.32 mm).
 
-\needspace{6cm}
 \subsection{Correlaciones de Pearson}
 Se analizó la correlación lineal entre cada par de variables con un nivel de
 confianza del 95 \%. Para cada par se plantearon la hipótesis nula
@@ -306,7 +281,6 @@ el espesor ($r = 0.1976$, $p = 0.2217$). En resumen, con un nivel de
 significancia de 0.05, solo el par largo--diámetro mostró una relación lineal
 significativa.
 
-\needspace{9cm}
 \subsection{Regresión lineal múltiple}
 Se ajustó el modelo de la ecuación~\eqref{eq:modelo} por mínimos cuadrados,
 con la hipótesis nula global $H_0:\beta_1=\beta_2=0$ y
@@ -321,15 +295,15 @@ mm y $\hat{\beta}_1$, $\hat{\beta}_2$ en mm de $e$ por mm de $L$ o $D$
     \label{tab:regresion}
     {
     \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{lrrrrrr}
+    \begin{tabular}{lrrrrrrr}
         \toprule
-        Término & $\hat{\beta}$ & Error estándar & $t(37)$ & $p$ & IC 95\% inf. & IC 95\% sup. \\
-        \cmidrule[0.4pt]{1-7}
-        Intercepto ($\hat{\beta}_0$) & $0.1166$ & $0.4043$ & $0.2885$ & $0.7746$ & $-0.7026$ & $0.9359$ \\
-        $L$ ($\hat{\beta}_1$) & $0.0148$ & $0.0093$ & $1.5831$ & $0.1219$ & $-0.0041$ & $0.0337$ \\
-        $D$ ($\hat{\beta}_2$) & $0.0077$ & $0.0230$ & $0.3351$ & $0.7395$ & $-0.0390$ & $0.0544$ \\
+        Término & $\hat{\beta}$ & Error estándar & $t$ & gl & $p$ & IC 95\% inf. & IC 95\% sup. \\
+        \cmidrule[0.4pt]{1-8}
+        Intercepto ($\hat{\beta}_0$) & $0.1166$ & $0.4043$ & $0.2885$ & $37$ & $0.7746$ & $-0.7026$ & $0.9359$ \\
+        $L$ ($\hat{\beta}_1$) & $0.0148$ & $0.0093$ & $1.5831$ & $37$ & $0.1219$ & $-0.0041$ & $0.0337$ \\
+        $D$ ($\hat{\beta}_2$) & $0.0077$ & $0.0230$ & $0.3351$ & $37$ & $0.7395$ & $-0.0390$ & $0.0544$ \\
         \midrule
-        \multicolumn{7}{l}{Hipótesis nula global $H_0:\beta_1=\beta_2=0$: $F(2,37)=2.0554$, $p=0.1424$, $R^2=0.1000$, $R^2_{\text{aj}}=0.0513$} \\
+        \multicolumn{8}{l}{Hipótesis nula global $H_0:\beta_1=\beta_2=0$: $F(2,37)=2.0554$, $p=0.1424$, $R^2=0.1000$, $R^2_{\text{aj}}=0.0513$} \\
         \bottomrule
     \end{tabular}
     }
@@ -345,7 +319,8 @@ $H_0:\beta_j=0$ para $L$ ($\hat{\beta}_1=0.0148$, $p=0.1219$) ni para $D$
 ($\hat{\beta}_2=0.0077$, $p=0.7395$). Con el diámetro fijo, cada milímetro más
 de largo se asocia con $0.0148$ mm más de espesor; con el largo fijo, cada
 milímetro más de diámetro con $0.0077$ mm más. Para la nuez mediana de cada
-vendedor se usaron las medianas de $L$ y $D$, dentro
+vendedor se usaron las medianas de $L$ y $D$ de la estadística descriptiva
+(tabla~\ref{tab:descriptiveStatistics}), dentro
 del rango observado y sin extrapolar; el modelo se evaluó así:
 \begin{align}
     \hat{e}_{A} &= 0.1166 + 0.0148(38.29) + 0.0077(18.41) = 0.825\ \text{mm},
@@ -371,20 +346,37 @@ del rango observado y sin extrapolar; el modelo se evaluó así:
 \end{table}
 
 \section{Discusión}
-% TODO: interpretar los resultados en relación con las preguntas de
-% investigación; comparar con la literatura citada; explicar si el modelo
-% predice aceptablemente el espesor; discutir la repetibilidad de la
-% medición y las diferencias entre vendedores. Incluir LIMITACIONES
-% (tamaño de muestra, rango de valores, error de medición, generalización
-% solo a vendedores muestreados) y evitar afirmaciones causales o
-% extrapolaciones.
-[Discusión pendiente: significado, limitaciones y alcance.]
+
+La asociación lineal entre $e$ y las medidas externas es débil en esta
+muestra. Solo $L$--$D$ fue significativa ($r=0.4871$, $p=0.0014$); $e$--$L$
+quedó en el límite ($p=0.0501$) y $e$--$D$ no lo fue ($p=0.2217$), por lo
+que $L$ y $D$ por separado no muestran una relación lineal clara con el
+espesor. El ajuste múltiple por mínimos cuadrados refuerza esa idea:
+$H_0:\beta_1=\beta_2=0$ no se rechaza ($F(2,37)=2.0554$, $p=0.1424$),
+$R^2=0.1000$ y $R^2_{\text{aj}}=0.0513$ (cerca del 10\,\% de la variación de $e$),
+con coeficientes no significativos; las estimaciones de la
+tabla~\ref{tab:prediccion} son solo ilustrativas del ajuste.
+
+El modelo se ajustó solo con datos en $L\in[30.37,42.89]$ mm y
+$D\in[16.13,21.17]$ mm, así que solo es razonable para interpolar dentro de
+ese rango. Extrapolar no tiene sustento: fuera del intervalo no hay
+observaciones que respalden la forma de la relación.
 
 \section{Conclusiones}
-% TODO: responder de forma directa a las dos preguntas de investigación:
-% (1) ¿se puede predecir e con L y D? (2) ¿difieren las nueces de los dos
-% vendedores? Además, concluir sobre la repetibilidad. Sin extrapolaciones.
-[Conclusiones pendientes.]
+
+Con base en el análisis, no se obtuvo un modelo lineal útil para predecir el
+espesor de la cáscara ($e$) a partir del largo ($L$) y el diámetro ($D$) de
+manera significativa: la regresión múltiple global no fue significativa
+($F(2,37)=2.0554$, $p=0.1424$) y el ajuste explicó solo alrededor del 10\,\%
+de la variabilidad de $e$ ($R^2=0.1000$, $R^2_{\text{aj}}=0.0513$), por lo que no
+se respalda su uso predictivo.
+
+En cuanto a las diferencias entre vendedores, con un nivel de confianza del
+95\,\% se encontró diferencia significativa en el diámetro ($p=0.005$);
+sin embargo, no se halló evidencia significativa de diferencia en el largo
+($p=0.213$) ni en el espesor ($p=0.942$). Estos resultados se limitan a
+las muestras analizadas y no permiten extrapolaciones ni afirmaciones
+causales.
 
 % El entorno thebibliography genera por sí mismo el encabezado "Referencias",
 % por eso no se repite con \section.
@@ -403,13 +395,8 @@ var. \emph{glabriusculum} fruits. \textit{Engineering Research Express},
 \textit{8}(9), 095521.
 \url{https://doi.org/10.1088/2631-8695/ae675b}
 
-\bibitem{jasp}
-JASP Team. (2026). \textit{JASP} [Versión 0.99] [Software para computadora].
-\url{https://jasp-stats.org/}
-
 \bibitem{jaspguia}
-\textit{How to use JASP - JASP - Free and User-Friendly Statistical Software}.
-(2025, June 23). JASP - Free and User-Friendly Statistical Software.
+JASP. (2025, June 23). \textit{How to use JASP}.
 \url{https://jasp-stats.org/how-to-use-jasp/}
 
 % TODO: agregar aquí cualquier otra referencia consultada (por ejemplo,
